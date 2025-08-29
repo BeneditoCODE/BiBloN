@@ -1,10 +1,10 @@
 :root {
-    --primary-green: #026E6B;       /* Verde principal */
-    --light-green-bg: #00b48d91;    /* Verde claro */
+    --primary-green: #340E1B;       /* Verde principal */
+    --light-green-bg: #671D2F;    /* Verde claro */
     --dark-text: #212529;           /* Textos escuros */
     --white-text: #ffffff;          /* Textos brancos */
-    --tob-gradient: linear-gradient(to bottom, #069E9E,#016D6B);
-    --green-text: #06A0A0;          /* Verde para hover/destaque */
+    --tob-gradient: linear-gradient(to bottom, #671D2F,#340E1B);
+    --green-text: #340E1B;          /* Verde para hover/destaque */
 }
 
 /* Body */
@@ -17,6 +17,7 @@ body {
 .btn {
     background-color: var(--primary-green);
     color: var(--white-text);
+
 }
 .btn:hover {
     background-color: var(--green-text);
@@ -162,7 +163,7 @@ nav.sidebar.collapsed ~ .main-wrapper header {
 /* Main e padding */
 main {
     flex: 1;
-    padding: calc(50px + 15px) 20px 20px 20px; /* header(50px) + respiro(15px) */
+    padding: calc(50px + 20px) 20px 50px 20px; /* header(50px) + respiro(15px) */
     overflow-y: auto;
 }
 
@@ -176,13 +177,15 @@ header {
     color: var(--white-text);
     text-align: center;
     padding: 2px 0; /* altura reduzida */
-    z-index: 90;
+    z-index: -2;
     transition: left 0.3s ease, width 0.3s ease;
 }
 
 /* Footer */
 /* Footer fixo no fim */
 footer {
+    position: fixed;
+    bottom: 0;
     flex: 1;
     height: 50px;
     width: 100%;
@@ -191,6 +194,7 @@ footer {
     text-align: center;
     line-height: 50px;
     flex-shrink: 0;
+    margin: 100px 0px 0px 0px;
     
 }
 .btn-primary-system {
