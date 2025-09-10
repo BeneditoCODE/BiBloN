@@ -1,23 +1,23 @@
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
-from .forms import LoginForm   # importa nosso novo form
-from django.contrib.auth.decorators import login_required
-from .forms import UserUpdateForm
+from .forms import LoginForm, UserUpdateForm
 from django.contrib import messages
-from django.contrib.auth.forms import UserChangeForm
-from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
 
 def register_view(request):
-    from django.contrib.auth.forms import UserCreationForm
     if request.method == "POST":
         user_form = UserCreationForm(request.POST)
         if user_form.is_valid():
             user_form.save()
+            messages.success(request, "Conta criada com sucesso! Faça login.")
             return redirect('login')
+        else:
+            messages.error(request, "Erro ao criar conta. Verifique os dados.")
     else:
         user_form = UserCreationForm()
+    
     return render(request, 'register.html', {'user_form': user_form})
-
 
 def login_view(request):
     if request.method == "POST":
@@ -25,11 +25,13 @@ def login_view(request):
         if login_form.is_valid():
             user = login_form.get_user()
             login(request, user)
-            return redirect('lista_livros')
+            return redirect('lista_livros')  # Altere para a URL correta
+        else:
+            messages.error(request, 'Usuário ou senha inválidos.')
     else:
         login_form = LoginForm()
-    return render(request, 'login.html', {'login_form': login_form})
 
+    return render(request, 'login.html', {'login_form': login_form})
 
 def logout_view(request):
     logout(request)
@@ -50,5 +52,5 @@ def profile_edit(request):
 
 def home_redirect(request):
     if request.user.is_authenticated:
-        return redirect('lista_livros')  # envia para livros se logado
-    return redirect('login')  # envia para login se não logado
+        return redirect('lista_livros')
+    return redirect('login')

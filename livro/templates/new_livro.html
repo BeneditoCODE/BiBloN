@@ -1,31 +1,115 @@
 {% extends "base.html" %}
+{% load static %}
 {% load widget_tweaks %}
 
-{% block header %}
-<h1><i class="bi bi-plus-lg"></i> {{ acao }} Livro</h1>
+{% block title %}{% if livro.pk %}Editar Livro{% else %}Adicionar Novo Livro{% endif %}{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'biblioteca.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 {% endblock %}
 
 {% block content %}
-<div class="container my-4">
-    <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
-        {% csrf_token %}
-        <div class="row g-3">
-            {% for field in form %}
-                <div class="col-md-6">
-                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-                    {{ field|add_class:"form-control form-control-sm" }}
-                    {% if field.help_text %}
-                        <div class="form-text">{{ field.help_text }}</div>
-                    {% endif %}
-                    {% for error in field.errors %}
-                        <div class="text-danger">{{ error }}</div>
-                    {% endfor %}
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">{% if livro.pk %}Editar Livro{% else %}Cadastrar Livro{% endif %}</h1>
+        <small class="text-muted">{% if livro.pk %}Altere as informações do livro{% else %}Adicione novos livros ao
+            acervo da biblioteca{% endif %}</small>
+    </div>
+
+    <div class="card shadow-sm border-0 p-4 mb-4">
+        <div class="card-body">
+            <h4 class="mb-4 text-dark-purple">Informações do Livro</h4>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-5">
+                        <div
+                            class="d-flex flex-column align-items-center justify-content-center border rounded p-4 h-100 text-center file-upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                            <p class="text-muted mb-2">Clique para adicionar uma capa</p>
+                            <p class="text-muted mb-0"><small>PNG, JPG ou WEBP até 5MB</small></p>
+                            <input type="file" id="id_capa" name="capa" class="hidden-file-input">
+                            <label for="id_capa" class="btn btn-sm btn-outline-secondary mt-3">Selecionar Imagem</label>
+                            <img id="imagePreview"
+                                src="{% if form.instance.capa %}{{ form.instance.capa.url }}{% else %}{% static 'img/placeholder.png' %}{% endif %}"
+                                alt="Pré-visualização da Capa"
+                                class="img-fluid rounded mt-3 {% if not form.instance.capa %}hidden{% endif %}">
+
+                            {% if form.capa.errors %}
+                            <div class="text-danger small mt-1 w-100">{{ form.capa.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8 col-md-7">
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label for="{{ form.titulo_livro.id_for_label }}" class="form-label">Título do
+                                    Livro</label>
+                                {{ form.titulo_livro|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_fk_autor" class="form-label">Nome do Autor</label>
+                                {{ form.fk_autor|add_class:"form-select" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_fk_editora" class="form-label">Editora</label>
+                                {{ form.fk_editora|add_class:"form-select" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.genero_livro.id_for_label }}" class="form-label">Gênero</label>
+                                {{ form.genero_livro|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.ano_publicacao.id_for_label }}" class="form-label">Ano de
+                                    Publicação</label>
+                                {{ form.ano_publicacao|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.numero_paginas.id_for_label }}" class="form-label">Nº de
+                                    Páginas</label>
+                                {{ form.numero_paginas|add_class:"form-control" }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.status_livro.id_for_label }}" class="form-label">Status</label>
+                                {{ form.status_livro|add_class:"form-select" }}
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            {% endfor %}
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'lista_livros' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary-system">Salvar</button>
+                </div>
+            </form>
         </div>
-        <div class="mt-3">
-            <button type="submit" class="btn btn-primary w-100">{{ acao }}</button>
-        </div>
-    </form>
+    </div>
 </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const capaInput = document.getElementById('id_capa');
+        const imagePreview = document.getElementById('imagePreview');
+
+        if (capaInput && imagePreview) {
+            capaInput.addEventListener('change', function (event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+    });
+</script>
 {% endblock %}

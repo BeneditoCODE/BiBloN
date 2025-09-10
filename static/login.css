@@ -1,0 +1,151 @@
+/* Define as variáveis de cor para o seu projeto, baseadas 
+  na identidade visual do protótipo fornecido.
+*/
+:root {
+    --dark-purple: #340E1B;          /* Cor principal escura, usada no painel esquerdo */
+    --custom-primary: #340E1B;       /* Cor principal para botões e elementos de destaque */
+    --custom-primary-hover: #671D2F; /* Cor para o efeito hover dos botões */
+    --light-background: #EFEFEF;     /* Cor de fundo do painel direito (fora do card) */
+    --card-background: #FFFFFF;      /* Fundo branco para o card de login */
+    --text-color: #343a40;           /* Cor padrão de texto */
+    --border-color: #ced4da;
+}
+/* Seleciona inputs que estão no estado de autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    /* Define a cor de fundo com um gradiente linear transparente que "engana" o navegador */
+    -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+    
+    /* Mantenha a cor da fonte, pois o autofill pode mudá-la para um tom claro */
+    -webkit-text-fill-color: black;
+}
+/* Seleciona todos os inputs que têm a classe form-control quando estão em foco */
+.form-container .form-control:focus {
+    border-color: var(--custom-primary);
+    box-shadow: 0 0 0 0.04rem var(--custom-primary-hover);
+}
+/* Estilos Globais para a página de login */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    outline: none;
+    border-color: #340E1B;
+}
+
+/* Estilos dos Painéis */
+.left-panel {
+    background-color: var(--dark-purple);
+    color: white;
+    /* Adiciona um gradiente sutil como na imagem de referência */
+    background-image: radial-gradient(circle at top right, #671D2F, var(--dark-purple) 50%);
+}
+
+.right-panel {
+    background-color: var(--light-background);
+}
+
+/* Container do formulário com efeito de card */
+.form-container {
+    background-color: var(--card-background);
+    padding: 2.5rem;
+    border-radius: 1rem; /* Bordas mais arredondadas */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Estilos do Formulário */
+.form-control-lg {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-control-lg:focus {
+    border-color: var(--custom-primary);
+    box-shadow: none; /* Remove o box-shadow azul do Bootstrap */
+}
+
+.custom-btn-primary {
+    background-color: var(--custom-primary);
+    border-color: var(--custom-primary);
+    color: white;
+    font-weight: bold;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.custom-btn-primary:hover {
+    background-color: var(--custom-primary-hover);
+    border-color: var(--custom-primary-hover);
+}
+
+.btn-outline-light {
+    border-color: white;
+    color: white;
+    font-weight: bold;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.btn-outline-light:hover {
+    background-color: white;
+    color: var(--dark-purple);
+}
+.botao{
+    background-color: #340E1B;
+    outline: none;
+    border: #340E1B;
+    height: 50px;
+    border-radius:15px;
+    font-size: 25px;
+    font-weight:600;
+    color: #EFEFEF;
+}
+
+.text-dark-purple {
+    color: var(--dark-purple) !important;
+}
+
+/* Ícones de Redes Sociais */
+.social-icons .btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Chave para deixar os ícones circulares */
+    border: 1px solid #ddd4d4;
+    color: var(--dark-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: background-color 0.2s ease-in-out;
+}
+label:focus{
+    outline: none;
+    border-color: #340E1B;
+}
+.social-icons .btn:hover {
+    background-color: #f0f0f0;
+    border-color: #bbb;
+}
+/* Layout Responsivo */
+@media (max-width: 767.98px) {
+    .left-panel {
+        display: none;
+    }
+    .right-panel {
+        min-height: 100vh;
+        background-color: var(--card-background); /* Fundo branco direto em mobile */
+        align-content: center; /* Centraliza o card verticalmente em mobile */
+    }
+    .form-container{
+        box-shadow: none; /* Remove a sombra em mobile */
+    }
+}
+

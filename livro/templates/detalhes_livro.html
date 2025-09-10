@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ livro.titulo_livro }}{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'biblioteca.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Detalhes do Livro</h1>
+        <a href="{% url 'lista_livros' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i> Voltar à Biblioteca</a>
+    </div>
+
+    <div class="card shadow-sm border-0 p-4 mb-4">
+        <div class="row">
+            <div class="col-md-4 col-lg-3 text-center mb-4 mb-md-0">
+                {% if livro.capa %}
+                    <img src="{{ livro.capa.url }}" class="img-fluid rounded shadow" alt="Capa de {{ livro.titulo_livro }}" style="max-height: 400px; object-fit: contain;">
+                {% else %}
+                    <div class="d-flex align-items-center justify-content-center bg-light card-img-top-placeholder">
+                        <i class="fas fa-book fa-3x text-muted"></i>
+                    </div>
+                {% endif %}
+                <div class="mt-3">
+                    {% if livro.status_livro == 'disponivel' %}
+                        <span class="badge bg-success fs-5">{{ livro.get_status_livro_display }}</span>
+                    {% elif livro.status_livro == 'emprestado' %}
+                        <span class="badge bg-warning text-dark fs-5">{{ livro.get_status_livro_display }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary fs-5">{{ livro.get_status_livro_display }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-8 col-lg-9">
+                <h2 class="mb-3">{{ livro.titulo_livro }}</h2>
+                <h5 class="text-muted mb-3">{{ livro.fk_autor.nome }}</h5>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong class="text-dark-purple">ISBN:</strong> {{ livro.isbn }}</p>
+                        <p class="mb-1"><strong class="text-dark-purple">ANO DE PUBLICAÇÃO:</strong> {{ livro.ano_publicacao }}</p>
+                        <p class="mb-1"><strong class="text-dark-purple">EDITORA:</strong> {{ livro.fk_editora.nome }}</p>
+                        <p class="mb-1"><strong class="text-dark-purple">GÊNERO:</strong> {{ livro.genero_livro }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong class="text-dark-purple">NÚMERO DE PÁGINAS:</strong> {{ livro.numero_paginas }}</p>
+                        <p class="mb-1"><strong class="text-dark-purple">QUANTIDADE:</strong> {{ livro.quantidade }}</p>
+                        <p class="mb-1"><strong class="text-dark-purple">LOCALIZAÇÃO:</strong> {{ livro.localizacao }}</p>
+                        <p class="mb-1"><strong class="text-dark-purple">ID:</strong> {{ livro.pk }}</p>
+                    </div>
+                </div>
+
+                {% if livro.sinopse %}
+                <h4 class="mb-2 text-dark-purple">Sinopse</h4>
+                <p class="mb-4">{{ livro.sinopse }}</p>
+                {% endif %}
+
+                <h4 class="mb-3 text-dark-purple">Ações</h4>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    {% if livro.status_livro == 'disponivel' %}
+                        <button class="btn btn-primary btn-lg btn-primary-system"><i class="fas fa-handshake me-2"></i> Solicitar Empréstimo</button>
+                        <button class="btn btn-outline-info btn-lg"><i class="fas fa-bookmark me-2"></i> Reservar</button>
+                    {% endif %}
+                    <a href="{% url 'edit_livro' livro.pk %}" class="btn btn-outline-secondary btn-lg"><i class="fas fa-edit me-2"></i> Editar Livro</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
